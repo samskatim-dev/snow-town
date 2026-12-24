@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04070f">
+<title>Snow Town · بلدة الثلج</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:#04070f;color:#e8eefc;font:14px/1.35 system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.42) 100%)}
+#brand{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;pointer-events:none;text-align:right}
+#brand h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.4px;color:#f2f6ff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#brand .sub{font-size:11px;color:#a9b8d6;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#bar{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;padding:0 12px;flex-wrap:wrap}
+#bar button{border:1px solid rgba(140,170,230,.34);background:rgba(12,20,38,.72);backdrop-filter:blur(8px);color:#e8eefc;border-radius:999px;padding:9px 15px;font:600 12.5px system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;cursor:pointer;touch-action:manipulation}
+#bar button:hover{filter:brightness(1.2)}
+#bar button:active{transform:scale(.96)}
+#status{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;font-size:11px;color:#8fa2c6;text-shadow:0 2px 8px rgba(0,0,0,.8);pointer-events:none}
+@media(max-width:680px){#status{display:none}#brand h1{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="vignette"></div>
+<div id="brand"><h1>Snow Town</h1><div class="sub">مشهد 3D تفاعلي · ليل وثلج</div></div>
+<div id="status">جاري التحميل…</div>
+<div id="bar">
+  <button id="play" type="button">إيقاف مؤقت</button>
+  <button id="cam" type="button">كاميرا حرة</button>
+  <button id="full" type="button">ملء الشاشة</button>
+</div>
+<script>/*__THREE__*/</script>
+<script>/*__SPEC__*/</script>
+<script>/*__SCENE__*/</script>
+<script>/*__APP__*/</script>
+</body></html>

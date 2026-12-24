@@ -1,2 +1,8 @@
-# snow-town
-Snow Town — interactive 3D snow village scene (three.js, single file)
+# Snow Town — بلدة الثلج
+
+مشهد ثلاثي الأبعاد تفاعلي (ليل وثلج): ولد بسماعات حمرا وكلب، بيوت خشب، شجرة عيد، وثلج نازل — بـ three.js.
+
+- الصفحة: https://samskatim-dev.github.io/snow-town/
+- الحركة: ١٢ ثانية على حلقة (كاميرا سينمائية)، وفي زر «كاميرا حرة» تدور باللمس/الماوس و«إيقاف مؤقت».
+- المصادر: `scene.js.gz.b64` (كود بناء المجسمات والحركة والكاميرا، مضغوط gzip/base64 ويتفك بـ `build.js`)، `app.js` (التشغيل والأزرار)، `spec.b64` (مواصفات المشهد مضغوطة gzip/base64)، `template.html` (القالب).
+- البناء: `node build.js` ينزّل three r157 (أو يستعمل `deps/three.min.js` إذا موجود) ويدمج كل شي في ملف واحد `dist/index.html`، و GitHub Actions يبنيه وينشره على GitHub Pages عند كل دفعة على `main`.
