@@ -1,21 +1,30 @@
 #!/usr/bin/env node
 // Builds the standalone index.html for Snow Town: inlines three r157 (UMD min),
-// the gzipped scene spec (base64), the scene model (scene.js.gz.b64), and the
-// viewer app into dist/index.html so the page runs offline from one file.
+// the scene spec (spec.b64.* -> gzip/base64), the scene model (scene.js.gz.b64.*),
+// and the viewer app into dist/index.html so the page runs offline from one file.
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 const root = __dirname;
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.157.0/build/three.min.js';
 
-function readSource(name) {
-  const gz = path.join(root, name + '.gz.b64');
-  const plain = path.join(root, name);
-  if (fs.existsSync(gz)) {
-    const raw = Buffer.from(fs.readFileSync(gz, 'utf8').trim(), 'base64');
-    return zlib.gunzipSync(raw).toString('utf8');
+// Reads name if present, otherwise joins its numbered parts name.0..name.9 (trimmed).
+function readB64(name) {
+  const whole = path.join(root, name);
+  if (fs.existsSync(whole)) return fs.readFileSync(whole, 'utf8').trim();
+  let out = '';
+  for (let i = 0; i < 10; i++) {
+    const p = path.join(root, name + '.' + i);
+    if (!fs.existsSync(p)) break;
+    out += fs.readFileSync(p, 'utf8').trim();
   }
-  return fs.readFileSync(plain, 'utf8');
+  if (!out) throw new Error('missing ' + name);
+  return out;
+}
+
+function readSource(name) {
+  const gz = readB64(name + '.gz.b64');
+  return zlib.gunzipSync(Buffer.from(gz, 'base64')).toString('utf8');
 }
 
 async function getThree() {
@@ -32,10 +41,10 @@ async function getThree() {
 
 (async () => {
   const three = await getThree();
-  const b64 = fs.readFileSync(path.join(root, 'spec.b64'), 'utf8').trim();
+  const b64 = readB64('spec.b64');
   const scene = readSource('scene.js');
-  const app = readSource('app.js');
-  const template = readSource('template.html');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  const template = fs.readFileSync(path.join(root, 'template.html'), 'utf8');
   const parts = {
     '/*__THREE__*/': three,
     '/*__SPEC__*/': 'window.SPECZ="' + b64 + '";',
